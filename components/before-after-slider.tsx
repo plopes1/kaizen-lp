@@ -76,7 +76,7 @@ export function BeforeAfterSlider({
   return (
     <div
       ref={containerRef}
-      className={`relative aspect-4/5 w-full overflow-hidden rounded-xl sm:rounded-2xl ${className || "bg-[#B2C1C8]"}`}
+      className={`relative aspect-4/5 w-full overflow-hidden rounded-xl bg-[#B2C1C8] sm:rounded-2xl ${className}`}
     >
       <div
         className="absolute inset-0 origin-center"
