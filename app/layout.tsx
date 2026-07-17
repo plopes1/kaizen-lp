@@ -11,11 +11,6 @@ export const metadata: Metadata = {
   title: "Melhore sua aparência — sem cirurgia",
   description:
     "Receba sua análise facial personalizada e plano de transformação com base em mais de 2000 estudos acadêmicos.",
-  icons: {
-    icon: "/kaizen-removebg-preview.png",
-    shortcut: "/kaizen-removebg-preview.png",
-    apple: "/kaizen-removebg-preview.png",
-  },
 };
 
 export default function RootLayout({
