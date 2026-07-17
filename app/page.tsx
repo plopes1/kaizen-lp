@@ -1,65 +1,150 @@
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { BeforeAfterSlider } from "@/components/before-after-slider";
+import { ComparisonWaySection } from "@/components/comparison-way-section";
+import { HowItWorksSection } from "@/components/how-it-works-section";
+import { FacialAnalysisSection } from "@/components/facial-analysis-section";
+import { VisualizationSection } from "@/components/visualization-section";
+// import { PersonalizedSection } from "@/components/personalized-section";
+import { PricingSection } from "@/components/pricing-section";
+// import { WillLearnSection } from "@/components/will-learn-section";
+// import { ResearchSection } from "@/components/research-section";
+import { SiteHeader } from "@/components/site-header";
+// import { SurgeryFreeSection } from "@/components/surgery-free-section";
+import { CHECKOUT_URL } from "@/lib/constants";
+
+const benefits = [
+  "Tenha mais oportunidades de carreira",
+  "Aumente sua autoconfiança",
+  "Cause uma primeira impressão mais forte",
+  "Melhore sua vida amorosa",
+  "Eleve sua qualidade de vida",
+];
+
+const comparisons = [
+  {
+    alt: "Transformação feminina",
+    before: "/girl-before.png",
+    after: "/girl-after.png",
+  },
+  {
+    alt: "Transformação masculina",
+    before: "/man-before.png",
+    after: "/man-after.png",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <>
+      <SiteHeader />
+
+      <main className="min-h-screen overflow-x-hidden bg-white pt-[5.5rem] text-gray-900 sm:pt-24">
+
+      <section className="flex flex-col items-center px-4 pb-8 pt-10 text-center sm:px-6 sm:pb-24 sm:pt-12 md:pt-16 lg:pt-20">
+        <span className="mb-6 max-w-full rounded-full border border-gray-200 px-3 py-1.5 text-[10px] font-medium tracking-[0.15em] text-gray-400 sm:mb-8 sm:px-4 sm:text-xs">
+          ESTÉTICA BASEADA EM CIÊNCIA
+        </span>
+
+        <h1 className="max-w-2xl text-[2rem] font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+          <span className="text-gray-900">Melhore sua aparência</span>
+          <br />
+          <span className="text-gray-400">sem cirurgia</span>
+        </h1>
+
+        <p className="mt-5 max-w-md text-sm leading-relaxed text-gray-500 sm:mt-6 sm:text-base">
+          Receba sua análise facial personalizada e plano de transformação com
+          base em mais de 2000 estudos acadêmicos. Todo ano.
+        </p>
+
+        <a
+          href={CHECKOUT_URL}
+          className="mt-8 inline-flex w-full max-w-none items-center justify-between rounded-lg bg-gray-900 px-5 py-3.5 text-sm font-medium text-white transition-colors hover:bg-gray-800 sm:mt-10 sm:w-auto sm:max-w-none sm:justify-center sm:px-8 sm:py-4"
+        >
+          <span>Começar agora</span>
+          <span className="flex items-center gap-4">
+            <span className="h-5 w-px bg-white/30" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+          </span>
+        </a>
+
+        <div className="mt-8 w-full max-w-lg lg:hidden">
+          <div className="rounded-2xl bg-linear-to-br from-[#8b939c] via-[#e8eaed] to-[#8b939c] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+            <BeforeAfterSlider
+              beforeSrc={comparisons[0].before}
+              afterSrc={comparisons[0].after}
+              alt={comparisons[0].alt}
+              className="rounded-xl"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
+      </section>
+
+      <section id="why" className="w-full px-3 pb-20 sm:px-4 sm:pb-32 md:px-8 lg:px-12">
+        <div className="w-full rounded-2xl bg-linear-to-br from-[#8b939c] via-[#e8eaed] to-[#8b939c] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] sm:rounded-[36px] sm:p-[18px]">
+          <div className="overflow-hidden rounded-xl bg-white sm:rounded-[18px]">
+            <div className="flex flex-col lg:flex-row">
+              <div className="order-2 flex flex-col justify-center lg:order-1 lg:w-[38%] lg:border-r lg:border-gray-100">
+                {benefits.map((benefit, index) => (
+                  <div key={benefit}>
+                    <div className="flex items-center gap-4 px-5 py-5 sm:gap-6 sm:px-8 sm:py-6 md:px-10 md:py-7 lg:px-12 lg:py-8">
+                      <span className="w-6 shrink-0 text-sm text-gray-300">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <p className="text-sm leading-snug text-gray-900 sm:text-base md:text-[17px]">
+                        {benefit}
+                      </p>
+                    </div>
+                    {index < benefits.length - 1 && (
+                      <div className="mx-5 h-px bg-gray-100 sm:mx-8 md:mx-10 lg:mx-12" />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="order-1 flex-1 lg:order-2">
+                <div className="lg:hidden">
+                  <BeforeAfterSlider
+                    beforeSrc={comparisons[1].before}
+                    afterSrc={comparisons[1].after}
+                    alt={comparisons[1].alt}
+                    className="rounded-none rounded-t-xl"
+                  />
+                </div>
+
+                <div className="hidden grid-cols-2 gap-2 p-3 sm:gap-4 sm:p-5 md:gap-5 md:p-7 lg:grid lg:p-8">
+                  {comparisons.map((comparison) => (
+                    <BeforeAfterSlider
+                      key={comparison.alt}
+                      beforeSrc={comparison.before}
+                      afterSrc={comparison.after}
+                      alt={comparison.alt}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* <ResearchSection /> */}
+
+      <ComparisonWaySection />
+
+      <VisualizationSection />
+
+      <FacialAnalysisSection />
+
+      {/* <PersonalizedSection /> */}
+
+      {/* <WillLearnSection /> */}
+
+      {/* <SurgeryFreeSection /> */}
+
+      <HowItWorksSection />
+
+      <PricingSection />
       </main>
-    </div>
+    </>
   );
 }
