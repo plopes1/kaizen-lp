@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { CHECKOUT_URL, PRICING_ANCHOR } from "@/lib/constants";
+import { PRICING_ANCHOR } from "@/lib/constants";
 
 const navLinks = [
   { label: "Por que Horus", href: "#why" },
@@ -95,24 +95,15 @@ export function SiteHeader() {
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <a
-              href={CHECKOUT_URL}
-              className={`rounded-full px-3.5 py-1.5 text-sm font-normal transition-all duration-500 sm:hidden sm:px-4 sm:py-2 sm:text-[15px] ${
-                isScrolled
-                  ? "bg-white/20 text-white hover:bg-white/30"
-                  : "bg-white text-gray-900 shadow-sm ring-1 ring-gray-200 hover:bg-gray-50"
-              }`}
-            >
-              Começar
-            </a>
-            <a
               href={PRICING_ANCHOR}
-              className={`hidden rounded-full px-3.5 py-1.5 text-sm font-normal transition-all duration-500 sm:inline sm:px-4 sm:py-2 sm:text-[15px] ${
+              className={`rounded-full px-3.5 py-1.5 text-sm font-normal transition-all duration-500 sm:px-4 sm:py-2 sm:text-[15px] ${
                 isScrolled
                   ? "bg-white/20 text-white hover:bg-white/30"
                   : "bg-white text-gray-900 shadow-sm ring-1 ring-gray-200 hover:bg-gray-50"
               }`}
             >
-              Iniciar meu plano
+              <span className="sm:hidden">Começar</span>
+              <span className="hidden sm:inline">Iniciar meu plano</span>
             </a>
 
             <button

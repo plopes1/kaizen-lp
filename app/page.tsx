@@ -30,7 +30,6 @@ const comparisons = [
     alt: "Transformação masculina",
     before: "/man-before.png",
     after: "/man-after.png",
-    imageScale: 0.88,
   },
 ];
 
@@ -108,7 +107,6 @@ export default function Home() {
                     beforeSrc={comparisons[1].before}
                     afterSrc={comparisons[1].after}
                     alt={comparisons[1].alt}
-                    imageScale={comparisons[1].imageScale}
                     className="rounded-none rounded-t-xl"
                   />
                 </div>
@@ -120,7 +118,6 @@ export default function Home() {
                       beforeSrc={comparison.before}
                       afterSrc={comparison.after}
                       alt={comparison.alt}
-                      imageScale={comparison.imageScale}
                     />
                   ))}
                 </div>
